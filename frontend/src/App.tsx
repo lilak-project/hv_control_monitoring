@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Button, Checkbox, Group, NumberInput, Text, TextInput, Tooltip } from "@mantine/core"
 import { Brand, Choice, Hold, NoticeLine, Screen, Spacer, Tabs, Tag, ThemeSwitch, type TabItem } from "@neon"
+import { AttachPanel } from "@/components/attach-panel"
 import { notifications } from "@mantine/notifications"
 import { Camera, Check, ClipboardCopy, Download, List } from "lucide-react"
 
@@ -616,6 +617,7 @@ export default function App() {
                 : "No crates configured — see backend/data/crates.json."}
             </div>
           )}
+          <AttachPanel control={control} />
         </main>
       </div>
     </div>

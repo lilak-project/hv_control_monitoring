@@ -1,4 +1,3 @@
-@import "@fontsource-variable/geist-mono";
 
 /* HV on the DAQ look (neon_ui): its names point at NEON's tokens, so the dense
    table follows bright and dark. Two colours only: on is the accent, a fault
@@ -24,7 +23,6 @@ body,
 
 body {
   margin: 0;
-  font-size: 13px;
 }
 
 /* --- page frame -------------------------------------------------------- */
@@ -52,7 +50,7 @@ body {
 
 .bar-title {
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--neon-fs);
   white-space: nowrap;
 }
 
@@ -91,7 +89,7 @@ body {
 .meta {
   color: var(--hv-dim);
   white-space: nowrap;
-  font-size: 11px;
+  font-size: var(--neon-fs-small);
 }
 
 /* --- history ----------------------------------------------------------- */
@@ -111,7 +109,7 @@ body {
   background: var(--hv-head-bg);
   border-bottom: 1px solid var(--hv-rule);
   padding: 2px 6px;
-  font-size: 11px;
+  font-size: var(--neon-fs-small);
   font-weight: 600;
   color: var(--neon-dim);
 }
@@ -213,14 +211,14 @@ body {
 
 .board-slot {
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--neon-fs);
 }
 
 /* --- the table --------------------------------------------------------- */
 
 .grid {
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: var(--neon-fs);
   line-height: 1.25;
   width: max-content;
   min-width: 100%;
@@ -240,7 +238,7 @@ body {
   background: var(--hv-head-bg);
   border-bottom: 1px solid var(--hv-rule-strong);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--neon-fs-small);
   text-align: right;
   cursor: default;
 }
@@ -329,7 +327,7 @@ tr.row-fault td.stick {
 }
 
 .status-flags {
-  font-size: 11px;
+  font-size: var(--neon-fs-small);
 }
 
 /* --- messages ---------------------------------------------------------- */
@@ -341,7 +339,7 @@ tr.row-fault td.stick {
   border-left: 3px solid var(--hv-fault-fg);
   background: var(--hv-fault-bg);
   color: var(--neon-alarm);
-  font-size: 12px;
+  font-size: var(--neon-fs);
 }
 
 .empty {
@@ -382,7 +380,7 @@ tr.row-fault td.stick {
    chosen" rather than as a row of buttons. */
 .live-pick {
   font: inherit;
-  font-size: 11px;
+  font-size: var(--neon-fs-small);
   letter-spacing: 0.04em;
   padding: 1px 7px;
   cursor: pointer;

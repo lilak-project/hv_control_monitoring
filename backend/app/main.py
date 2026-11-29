@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,7 +24,7 @@ from starlette.types import Scope
 
 from .caen import library_release
 from .config import SNAPSHOT_ROOT, STATIC_DIR
-from . import access, archive, elog
+from . import access, archive, elog, runlink
 from .routers import crates, snapshots
 from .store import load_crates
 
@@ -79,11 +79,22 @@ app.include_router(crates.router)
 app.include_router(snapshots.router)
 # The LILAK elog asks this service to fill a task log; see app/elog.py.
 app.include_router(elog.router)
+app.include_router(runlink.link.router())  # GET /api/run, /link, /peers; POST /subscribe, /event
+
+
+@app.post("/api/run/attach", tags=["run"])
+def attach_run(leader: str = "") -> dict:
+    """Follow `leader`'s runs (a snapshot of every crate at each start and end); empty detaches."""
+    try:
+        return runlink.link.attach(leader) if leader else runlink.link.detach()
+    except Exception as err:  # noqa: BLE001 -- the leader down or not a run service
+        raise HTTPException(status_code=502, detail=f"cannot attach to {leader!r}: {err}") from None
 
 
 @app.on_event("startup")
 def _start_archiver() -> None:
     archive.start()
+    runlink.start()
 
 
 @app.on_event("shutdown")

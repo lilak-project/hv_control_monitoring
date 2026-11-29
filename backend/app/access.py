@@ -33,7 +33,9 @@ UNDER_PORTAL = bool(_ROOT and _SERVICE)
 #: Reads, and the calls that only ask: they never need control.
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 #: elog's endpoint answers a POST but only reads (it is the portal's machine calling).
-OPEN_PATHS = {"/api/elog"}
+from lilak_daq import OPEN_PATHS as _RUN_PATHS  # noqa: E402 -- attach: subscribe / event / verify, token-checked
+
+OPEN_PATHS = {"/api/elog"} | _RUN_PATHS
 
 
 def _service_admin(email: str | None) -> bool:

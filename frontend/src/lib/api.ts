@@ -1,3 +1,4 @@
+import type { RunLinkView } from "@neon"
 import type {
   Me, Crate, Day, LiveChannel, Snapshot, SnapshotSummary } from "./types"
 
@@ -37,6 +38,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   /** Who is looking, and whether they may control. */
   me: () => request<Me>("/api/me"),
+
+  /** Attach (lilak_daq): whom this follows, who follows this; running services to pick from. */
+  runLink: () => request<RunLinkView>("/api/run/link"),
+  runPeers: () => request<string[]>("/api/run/peers"),
+  attach: (leader: string) =>
+    request<RunLinkView>(`/api/run/attach?leader=${encodeURIComponent(leader)}`, { method: "POST" }),
 
   crates: () => request<Crate[]>("/api/crates"),
 
