@@ -7,9 +7,13 @@ import "@mantine/core/styles.css"
 import "@mantine/notifications/styles.css"
 import "./index.css"
 import "@neon/neon.css"
+import { applySkin } from "@neon"
 
 import App from "./App.tsx"
 import { neonTheme } from "@neon/mantine"
+
+// An operated screen: TONG by default (NEON.md, skins); a portal choice still wins.
+applySkin("tong")
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
